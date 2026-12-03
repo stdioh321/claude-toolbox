@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "claude-toolbox",
+  "owner": {
+    "name": "stdioh321",
+    "url": "https://github.com/stdioh321"
+  },
+  "metadata": {
+    "description": "A personal toolbox of Claude Code skills, agents, commands and hooks, distributed as a plugin marketplace.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "toolbox",
+      "source": "./plugins/toolbox",
+      "version": "0.1.0",
+      "description": "General-purpose Claude Code toolbox: skills, agents, commands and hooks.",
+      "category": "productivity",
+      "tags": [
+        "skills",
+        "agents",
+        "commands",
+        "hooks",
+        "knowledge-base"
+      ]
+    }
+  ]
+}
