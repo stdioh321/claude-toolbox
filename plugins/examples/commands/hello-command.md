@@ -6,6 +6,12 @@ allowed-tools: Bash(git status:*), Bash(git branch:*), Bash(git log:*)
 
 This is the reference example of a plugin **command** (`commands/<name>.md`, legacy layout; skills are the preferred format for new work).
 
+## Arguments
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `extra-instructions` (rest of the input) | `string` | no | none | Extra instructions added to the summary request |
+
 Current branch: !`git branch --show-current`
 
 Working tree:
