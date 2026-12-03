@@ -1,7 +1,3 @@
-#!/usr/bin/env bash
-# Example plugin executable: on the Bash tool's PATH while the plugin is enabled.
-# Usage: examples-hello [name]
-set -euo pipefail
-name="${1:-there}"
-echo "Hello, ${name}! This line came from the examples plugin's bin/examples-hello."
-echo "Plugin root: ${CLAUDE_PLUGIN_ROOT:-<not set outside Claude Code>}"
+#!/usr/bin/env sh
+# Launcher only: all logic is in the type-checked lib/examples-hello.mjs.
+exec node "$(dirname "$0")/../lib/examples-hello.mjs" "$@"
