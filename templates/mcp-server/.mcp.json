@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "<server-name>": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/<server-name>.mjs"],
+      "env": {
+        "<SETTING_ENV_VAR>": "${user_config.<setting_key>}"
+      }
+    }
+  }
+}

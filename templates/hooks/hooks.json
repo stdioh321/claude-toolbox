@@ -1,0 +1,17 @@
+{
+  "description": "<What these hooks do>",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "<ToolName|OtherTool>",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/hook-handler.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

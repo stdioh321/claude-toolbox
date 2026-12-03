@@ -1,0 +1,8 @@
+{
+  "name": "<plugin-name>",
+  "source": "./plugins/<plugin-name>",
+  "version": "0.1.0",
+  "description": "<Same description as plugin.json>",
+  "category": "<productivity | development | ...>",
+  "tags": ["<tag>"]
+}

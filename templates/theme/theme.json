@@ -1,0 +1,7 @@
+{
+  "name": "<Theme Name>",
+  "base": "dark",
+  "overrides": {
+    "claude": "#<hex color>"
+  }
+}
