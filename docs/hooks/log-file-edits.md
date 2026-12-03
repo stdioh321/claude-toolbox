@@ -1,0 +1,82 @@
+# log-file-edits
+
+> Type: hook · Plugin: `examples` · Source: [`plugins/examples/hooks/hooks.json`](../../plugins/examples/hooks/hooks.json)
+
+## What it does
+
+Reference example of a plugin **hook**. On every `PostToolUse` event for `Write` or `Edit`, it runs `hooks/scripts/log-file-edits.sh`, which appends `<UTC timestamp> <tool> <file path>` to a log file in the plugin's persistent data folder. The log keeps only the newest 1000 entries.
+
+It never blocks or changes a tool call: the script always exits 0, and it only writes to its own log file.
+
+## Requirements
+
+- `bash` and Node.js 18+ on `PATH` (Node parses the event JSON; the plugin's MCP server needs it anyway).
+
+## Installation
+
+1. Add the marketplace (skip if already added):
+
+   ```bash
+   claude plugin marketplace add stdioh321/claude-toolbox
+   ```
+
+2. Install the plugin that ships it:
+
+   ```bash
+   claude plugin install examples@claude-toolbox
+   ```
+
+3. Restart Claude Code (or start a new session).
+4. Verify: run `/hooks` and check that a `PostToolUse` hook with matcher `Write|Edit` from the `examples` plugin is listed.
+
+## Usage
+
+1. Nothing to invoke: the hook runs automatically while the plugin is enabled.
+2. Ask Claude to create or edit any file.
+3. Read the log at `~/.claude/plugins/data/<plugin-id>/edits.log` (the folder `${CLAUDE_PLUGIN_DATA}` points to).
+
+## Examples
+
+### See the log after an edit
+
+```text
+Create a file notes.txt with "hello"
+```
+
+Then, in a terminal:
+
+```bash
+tail ~/.claude/plugins/data/*examples*/edits.log
+# 2026-12-03T12:03:32Z Write /path/to/project/notes.txt
+```
+
+### Test the script without Claude Code
+
+```bash
+echo '{"tool_name":"Edit","tool_input":{"file_path":"/tmp/a.ts"}}' \
+  | CLAUDE_PLUGIN_DATA=/tmp/hook-test plugins/examples/hooks/scripts/log-file-edits.sh
+cat /tmp/hook-test/edits.log
+```
+
+## How to build your own
+
+| Log file never appears | Check `/hooks` lists the hook, the script is executable (`chmod +x`) and `node --version` works. |
+| Entries say `unparsable-event` | The hook received input that isn't valid JSON; run the script by hand (example 2) to inspect it. |
+| Hook shows an error | Run the script by hand with sample JSON (example 2) to see the failure. |
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+1. Create `plugins/<plugin>/hooks/hooks.json` with a top-level `"hooks"` object keyed by event (`PreToolUse`, `PostToolUse`, `UserPromptSubmit`, `SessionStart`, `Stop`, ...).
+2. Each entry has a `matcher` (tool name regex) and a list of `hooks` of `"type": "command"`.
+3. Reference scripts as `"\"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/<script>\""` (quoted, so paths with spaces work) and make them executable.
+4. The event JSON arrives on stdin. Exit 0 to continue; for `PreToolUse`, exit 2 blocks the tool call and stderr is shown to Claude.
+
+## Uninstall
+
+```bash
+claude plugin uninstall examples@claude-toolbox
+```
+
+To keep the plugin but turn it off temporarily: `claude plugin disable examples@claude-toolbox`.

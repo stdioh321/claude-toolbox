@@ -1,0 +1,18 @@
+{
+  "name": "toolbox",
+  "version": "0.1.0",
+  "description": "General-purpose Claude Code toolbox: skills, agents, commands and hooks.",
+  "author": {
+    "name": "stdioh321",
+    "url": "https://github.com/stdioh321"
+  },
+  "homepage": "https://github.com/stdioh321/claude-toolbox",
+  "repository": "https://github.com/stdioh321/claude-toolbox",
+  "keywords": [
+    "skills",
+    "agents",
+    "commands",
+    "hooks",
+    "knowledge-base"
+  ]
+}
