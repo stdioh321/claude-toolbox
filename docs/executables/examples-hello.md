@@ -55,16 +55,16 @@ Run examples-hello with my name
 
 ## How to build your own
 
-| `command not found` | Restart Claude Code after installing; check the file is executable in the plugin cache. |
-| Another command with the same name runs | Your `PATH` wins over plugin `bin/`; rename the executable. |
+1. Put an executable file in `plugins/<plugin>/bin/` (with a shebang line, then `chmod +x`).
+2. Give it a unique, prefixed name so it can't shadow system commands (plugin `bin/` comes after your own `PATH`).
+3. Use `${CLAUDE_PLUGIN_ROOT}` inside the script to find other plugin files.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-1. Put an executable file in `plugins/<plugin>/bin/` (with a shebang line, then `chmod +x`).
-2. Give it a unique, prefixed name so it can't shadow system commands (plugin `bin/` comes after your own `PATH`).
-3. Use `${CLAUDE_PLUGIN_ROOT}` inside the script to find other plugin files.
+| `command not found` | Restart Claude Code after installing; check the file is executable in the plugin cache. |
+| Another command with the same name runs | Your `PATH` wins over plugin `bin/`; rename the executable. |
 
 ## Uninstall
 

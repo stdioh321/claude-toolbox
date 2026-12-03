@@ -52,17 +52,17 @@ Copy the file and change `REVIEW_ANGLES`, for example to add a `{ key: 'security
 
 ## How to build your own
 
-| Workflow not listed | Update Claude Code and restart; check `claude plugin validate plugins/examples` lists `workflows`. |
-| Empty review | There were no uncommitted changes to review. |
+1. Create `plugins/<plugin>/workflows/<name>.js`.
+2. Start it with `export const meta = { name, description, phases }`, a plain literal.
+3. Use `agent(prompt, opts)`, `parallel([...])`, `pipeline(...)` and `phase(title)`, and `return` the result.
+4. Keep fan-out small; every `agent()` call is a full subagent run.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-1. Create `plugins/<plugin>/workflows/<name>.js`.
-2. Start it with `export const meta = { name, description, phases }`, a plain literal.
-3. Use `agent(prompt, opts)`, `parallel([...])`, `pipeline(...)` and `phase(title)`, and `return` the result.
-4. Keep fan-out small; every `agent()` call is a full subagent run.
+| Workflow not listed | Update Claude Code and restart; check `claude plugin validate plugins/examples` lists `workflows`. |
+| Empty review | There were no uncommitted changes to review. |
 
 ## Uninstall
 

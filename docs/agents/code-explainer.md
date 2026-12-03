@@ -51,17 +51,17 @@ Use the code-explainer agent to walk me through the payment retry logic
 
 ## How to build your own
 
-| Agent not in `/agents` | Restart Claude Code after installing. |
-| Agent tries to edit files | It can't: `tools` only allows Read, Grep and Glob. Use the main session for edits. |
+1. Create `plugins/<plugin>/agents/<agent-name>.md`.
+2. Frontmatter: `name`, `description` (when to delegate), optional `tools` (allow-list), `model` (`haiku`, `sonnet`, `opus`, `inherit`).
+3. The Markdown body is the agent's system prompt: role, rules, output format.
+4. Plugin agents ignore `permissionMode`, `hooks`, `mcpServers` and `initialPrompt` in frontmatter.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-1. Create `plugins/<plugin>/agents/<agent-name>.md`.
-2. Frontmatter: `name`, `description` (when to delegate), optional `tools` (allow-list), `model` (`haiku`, `sonnet`, `opus`, `inherit`).
-3. The Markdown body is the agent's system prompt: role, rules, output format.
-4. Plugin agents ignore `permissionMode`, `hooks`, `mcpServers` and `initialPrompt` in frontmatter.
+| Agent not in `/agents` | Restart Claude Code after installing. |
+| Agent tries to edit files | It can't: `tools` only allows Read, Grep and Glob. Use the main session for edits. |
 
 ## Uninstall
 

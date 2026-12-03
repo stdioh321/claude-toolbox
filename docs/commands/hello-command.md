@@ -60,16 +60,16 @@ Returns up to 5 bullets: current branch, uncommitted files, last 3 commits.
 
 ## How to build your own
 
-| Inline shell output missing | The command must match an `allowed-tools` pattern, e.g. `Bash(git status:*)`. |
-| "not a git repository" in output | Run Claude Code from inside a git repo. |
+1. Create `plugins/<plugin>/commands/<command-name>.md` (subfolders add segments: `commands/db/migrate.md` → `/<plugin>:db:migrate`).
+2. Optional frontmatter: `description`, `argument-hint`, `allowed-tools`, `model`.
+3. Write the prompt. Use `$ARGUMENTS` (or `$1`, `$2`) for input and ``!`command` `` for inline shell output, which needs a matching `allowed-tools` entry.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-1. Create `plugins/<plugin>/commands/<command-name>.md` (subfolders add segments: `commands/db/migrate.md` → `/<plugin>:db:migrate`).
-2. Optional frontmatter: `description`, `argument-hint`, `allowed-tools`, `model`.
-3. Write the prompt. Use `$ARGUMENTS` (or `$1`, `$2`) for input and ``!`command` `` for inline shell output, which needs a matching `allowed-tools` entry.
+| Inline shell output missing | The command must match an `allowed-tools` pattern, e.g. `Bash(git status:*)`. |
+| "not a git repository" in output | Run Claude Code from inside a git repo. |
 
 ## Uninstall
 

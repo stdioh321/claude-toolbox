@@ -60,18 +60,18 @@ cat /tmp/hook-test/edits.log
 
 ## How to build your own
 
-| Log file never appears | Check `/hooks` lists the hook, the script is executable (`chmod +x`) and `node --version` works. |
-| Entries say `unparsable-event` | The hook received input that isn't valid JSON; run the script by hand (example 2) to inspect it. |
-| Hook shows an error | Run the script by hand with sample JSON (example 2) to see the failure. |
+1. Create `plugins/<plugin>/hooks/hooks.json` with a top-level `"hooks"` object keyed by event (`PreToolUse`, `PostToolUse`, `UserPromptSubmit`, `SessionStart`, `Stop`, ...).
+2. Each entry has a `matcher` (tool name regex) and a list of `hooks` of `"type": "command"`.
+3. Reference scripts as `"\"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/<script>\""` (quoted, so paths with spaces work) and make them executable.
+4. The event JSON arrives on stdin. Exit 0 to continue; for `PreToolUse`, exit 2 blocks the tool call and stderr is shown to Claude.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-1. Create `plugins/<plugin>/hooks/hooks.json` with a top-level `"hooks"` object keyed by event (`PreToolUse`, `PostToolUse`, `UserPromptSubmit`, `SessionStart`, `Stop`, ...).
-2. Each entry has a `matcher` (tool name regex) and a list of `hooks` of `"type": "command"`.
-3. Reference scripts as `"\"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/<script>\""` (quoted, so paths with spaces work) and make them executable.
-4. The event JSON arrives on stdin. Exit 0 to continue; for `PreToolUse`, exit 2 blocks the tool call and stderr is shown to Claude.
+| Log file never appears | Check `/hooks` lists the hook, the script is executable (`chmod +x`) and `node --version` works. |
+| Entries say `unparsable-event` | The hook received input that isn't valid JSON; run the script by hand (example 2) to inspect it. |
+| Hook shows an error | Run the script by hand with sample JSON (example 2) to see the failure. |
 
 ## Uninstall
 

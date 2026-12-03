@@ -54,16 +54,16 @@ plugins/examples/monitors/scripts/git-change-watcher.sh   # Ctrl+C to stop
 
 ## How to build your own
 
-| Monitor never starts | It starts only after `hello-skill` runs, and never under `claude -p`. Monitors are experimental: update Claude Code. |
-| "not a git repository" | Start Claude Code inside a git repo. |
+1. Create `plugins/<plugin>/monitors/monitors.json`: an array of `{ "name", "description", "command", "when" }`.
+2. `when` is `"always"` (default, start at session start) or `"on-skill-invoke:<skill>"`.
+3. Print a line only when something meaningful happens: each line becomes a notification to Claude. Always add a stop condition.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-1. Create `plugins/<plugin>/monitors/monitors.json`: an array of `{ "name", "description", "command", "when" }`.
-2. `when` is `"always"` (default, start at session start) or `"on-skill-invoke:<skill>"`.
-3. Print a line only when something meaningful happens: each line becomes a notification to Claude. Always add a stop condition.
+| Monitor never starts | It starts only after `hello-skill` runs, and never under `claude -p`. Monitors are experimental: update Claude Code. |
+| "not a git repository" | Start Claude Code inside a git repo. |
 
 ## Uninstall
 
