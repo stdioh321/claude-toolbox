@@ -68,6 +68,15 @@ hello skill, show me a plugin skill demo
 
 Claude matches the description and loads the skill without the slash command.
 
+## Files
+
+| File | Responsibility |
+|---|---|
+| `SKILL.md` | Orchestrator: frontmatter, arguments, step index |
+| `references/greeting.md` | Step 1: greet by the configured name |
+| `references/answer.md` | Step 2: topic paragraph or skill explanation |
+| `references/sign-off.md` | Step 3: closing line |
+
 ## How to build your own
 
 | Skill not listed | Restart Claude Code; check `claude plugin list` shows `examples@claude-toolbox` enabled. |
@@ -80,7 +89,7 @@ Claude matches the description and loads the skill without the slash command.
 1. Create `plugins/<plugin>/skills/<skill-name>/SKILL.md`.
 2. Add frontmatter: `name`, `description` (when Claude should use it; include trigger phrases), optional `argument-hint`.
 3. Write the instructions in Markdown. Use `$ARGUMENTS` for user input and `${user_config.KEY}` for plugin config.
-4. Put supporting files (templates, scripts, references) next to `SKILL.md` and reference them by relative path.
+4. Split the skill into single-responsibility files: keep `SKILL.md` as the orchestrator (principles, arguments, a table of files and when to read them) and put each step, rule set, template or checklist in `references/<responsibility>.md`, linked by relative path.
 
 ## Uninstall
 

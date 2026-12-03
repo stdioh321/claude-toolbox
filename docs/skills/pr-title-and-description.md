@@ -159,6 +159,23 @@ Reads the current PR (`gh pr view`), rewrites both fields from the full branch d
 Describe my changes for review, the repo uses conventional commits
 ```
 
+## Files
+
+| File | Responsibility |
+|---|---|
+| `SKILL.md` | Orchestrator: principles, arguments, step order, file index |
+| `references/step-1-gather-context.md` | Branch, existing PR, commits and diff |
+| `references/step-2-repo-conventions.md` | PR template, title convention, ticket IDs |
+| `references/step-2-5-origin-links.md` | Task/epic origin link resolution |
+| `references/step-3-understand-the-change.md` | Type, why, what, impact, risk, size |
+| `references/step-4-title-rules.md` | Title rules |
+| `references/step-5-description-template.md` | Origin line, default sections, writing rules |
+| `references/step-6-present-and-confirm.md` | Output format and review list |
+| `references/step-7-create-or-update.md` | `gh pr create` / `gh pr edit` after confirmation |
+| `references/checklist.md` | Final checks |
+
+To change one behavior (e.g. the title rules), edit only its file.
+
 ## Troubleshooting
 
 | Problem | Fix |
