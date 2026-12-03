@@ -12,7 +12,7 @@ Every plugin and every component (skill, command, agent, hook, MCP server, LSP s
 
 - Location: `docs/<type>/<name>.md`, where `<type>` is one of: `plugins`, `skills`, `commands`, `agents`, `hooks`, `mcp-servers`, `lsp-servers`, `output-styles`, `themes`, `monitors`, `executables`, `workflows`, `user-config`.
 - `plugins/examples/` holds one reference example of every component type; copy from it when adding something new.
-- Start from `docs/TEMPLATE.md` and keep all of its sections:
+- Start from `templates/guide.md` and keep all of its sections:
   1. **What it does** — purpose, outputs, and what it never does (side effects, safety limits).
   2. **Requirements** — Claude Code features, MCP servers, CLIs, env vars ("None" if none).
   3. **Installation** — numbered steps: add marketplace, install plugin, restart, verify it is available.
@@ -22,6 +22,34 @@ Every plugin and every component (skill, command, agent, hook, MCP server, LSP s
   7. **Uninstall**.
 - Keep the guide in sync: any change to an item's behavior, arguments or requirements updates its guide in the same change.
 - Removing or renaming an item removes or renames its guide too.
+
+### Every resource MUST start from its template
+- `templates/` has one template per resource type (index: `templates/README.md`): plugin manifest, skill (`SKILL.md` + `references/`), command, agent, output style, hook, MCP server, LSP server, theme, monitor, executable, workflow, and the guide.
+- Copy the template, rename it, and replace every `<placeholder>` and `TODO`. Keep its sections and structure; don't drop the Arguments, Output or Checklist parts.
+- If a template is missing for a new resource type, add the template first (with a row in `templates/README.md`), then the resource.
+- Improving a template is a separate change that also updates the existing resources built from it.
+
+### Everything MUST be strongly typed
+No untyped surface. `npm run check` enforces it; a change is not done until it passes.
+
+- **Code is TypeScript-checked.** Every `.mjs` module starts with `// @ts-check` and is covered by `tsconfig.json` (`strict`, `noImplicitAny`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitReturns`, `noFallthroughCasesInSwitch`, `noUnused*`). JSDoc types are used so the plugins run on plain Node without a build step.
+  - Annotate every parameter and return type, and declare `@typedef`s for every data shape.
+  - Never use `any`; use `unknown` and narrow it with type guards.
+  - Validate external input at the boundary: hook stdin, MCP params, CLI args, env vars.
+  - Named constants, no magic values.
+- **No logic in shell.** Shell files are launchers only (at most 3 code lines) that `exec node` a typed module. Hooks, monitors and executables are typed `.mjs`.
+- **Workflows** must be plain JavaScript (the runtime can't parse type annotations), so typing is enforced at runtime:
+  - every `agent()` call passes a JSON Schema (`schema:`);
+  - results are documented with JSDoc `@typedef`s;
+  - `null` results are filtered before use.
+- **Markdown resources have typed contracts:**
+  - **Frontmatter** follows the typed spec in `scripts/validate-resources.mjs`:
+    - required keys, value types and enums are enforced;
+    - unknown keys are rejected;
+    - `name` must match the file or folder name.
+  - **Arguments.** Any resource with an `argument-hint` has an arguments table with exactly `| Argument | Type | Required | Default | Description |`. Types: `string`, `boolean` flag, `enum`: `a` \| `b`, `enum[]` (comma-separated), `integer`, `path`.
+  - **Outputs** of a step, command or agent are specified with an exact shape: typed fields, a table with typed columns, or a JSON example.
+- **Config** (`plugin.json`, `marketplace.json`, `.mcp.json`, `.lsp.json`, `hooks.json`, `monitors.json`, themes) passes `claude plugin validate --strict`. Every `userConfig` field declares `type`, `title`, `description` and `sensitive`.
 
 ### Resources MUST be split into small, single-responsibility files
 Every resource (skill, command, agent, hook, output style, etc.) is built from small Markdown files, each with one responsibility, plus one main file that orchestrates them.
@@ -44,8 +72,9 @@ Every resource (skill, command, agent, hook, output style, etc.) is built from s
 - Plugin names must not start with `claude-`, `anthropic-` or `cc-plugin-` (reserved).
 
 ### Definition of done
-- [ ] Item added under `plugins/<plugin>/...`, split into single-responsibility files (main file + `references/`)
+- [ ] Item created from its template in `templates/`, under `plugins/<plugin>/...`, split into single-responsibility files (main file + `references/`)
+- [ ] Strongly typed: typed frontmatter and arguments table, `// @ts-check` code, schema-typed workflow agents, typed `userConfig`
 - [ ] Guide written at `docs/<type>/<name>.md` with every template section
 - [ ] README.md Catalog (and layout, if needed) updated
 - [ ] Versions bumped and equal in both manifests
-- [ ] `claude plugin validate --strict .` and `claude plugin validate --strict plugins/<plugin>` pass
+- [ ] `npm run check` passes: typecheck, resource validation, and `claude plugin validate --strict` for the marketplace and every plugin

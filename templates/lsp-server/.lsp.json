@@ -1,0 +1,9 @@
+{
+  "<server-name>": {
+    "command": "<language-server-binary>",
+    "args": ["<arg>"],
+    "extensionToLanguage": {
+      ".<ext>": "<languageId>"
+    }
+  }
+}

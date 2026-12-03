@@ -28,12 +28,12 @@ still make sense to someone reading the history years later.
 
 Arguments received: `$ARGUMENTS`
 
-| Argument | Values | Default | Description |
-|---|---|---|---|
-| base branch (1st, optional) | branch name | the PR's base if one exists, else the repo default branch | Branch to compare against |
-| `--create` | flag | off | After approval, create the PR with `gh pr create` |
-| `--update` | flag | off | After approval, update the existing PR for the current branch with `gh pr edit` |
-| `--draft` | flag | off | With `--create`, open it as a draft PR |
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `base-branch` (1st, positional) | `string` (branch name) | no | the existing PR's base, else the repo default branch | Branch to compare against |
+| `--create` | `boolean` flag | no | `false` | After approval, create the PR with `gh pr create` |
+| `--update` | `boolean` flag | no | `false` | After approval, update the existing PR for the current branch with `gh pr edit` |
+| `--draft` | `boolean` flag | no | `false` | With `--create`, open it as a draft PR |
 
 Without `--create`/`--update`, only print the title and description.
 If both `--create` and `--update` are given, stop and ask which one.

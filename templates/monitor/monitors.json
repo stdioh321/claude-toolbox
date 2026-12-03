@@ -1,0 +1,8 @@
+[
+  {
+    "name": "<monitor-name>",
+    "description": "<What it watches and when it notifies Claude>",
+    "command": "node \"${CLAUDE_PLUGIN_ROOT}/monitors/scripts/<monitor-name>.mjs\"",
+    "when": "on-skill-invoke:<skill-name>"
+  }
+]

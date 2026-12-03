@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/log-file-edits.sh\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/log-file-edits.mjs\"",
             "timeout": 10
           }
         ]

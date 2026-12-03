@@ -63,17 +63,19 @@ Replies with "Hello, Ada! ...". The `greet` MCP tool with no `name` argument ret
 
 ## How to build your own
 
-| Not prompted on install | Run `/plugin configure examples@claude-toolbox` manually. |
-| MCP server still uses the old value | Restart Claude Code; MCP servers read env at start. |
+Start from the template [`templates/plugin/plugin.json`](../../templates/plugin/plugin.json) and keep its structure (see the rules in `CLAUDE.md`). Then:
+
+1. Add `userConfig` to `plugin.json`: `{ "<key>": { "type": "string", "title", "description", "sensitive": false } }`.
+2. Read it as `${user_config.<key>}` in MCP/LSP config and in skill/agent content.
+3. Hooks get it as the env var `CLAUDE_PLUGIN_OPTION_<KEY>`.
+4. Set `"sensitive": true` for tokens and passwords.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-1. Add `userConfig` to `plugin.json`: `{ "<key>": { "type": "string", "title", "description", "sensitive": false } }`.
-2. Read it as `${user_config.<key>}` in MCP/LSP config and in skill/agent content.
-3. Hooks get it as the env var `CLAUDE_PLUGIN_OPTION_<KEY>`.
-4. Set `"sensitive": true` for tokens and passwords.
+| Not prompted on install | Run `/plugin configure examples@claude-toolbox` manually. |
+| MCP server still uses the old value | Restart Claude Code; MCP servers read env at start. |
 
 ## Uninstall
 

@@ -55,15 +55,17 @@ Copy `themes/toolbox-midnight.json` into your own plugin and change it:
 
 ## How to build your own
 
-| Theme not listed | Themes are experimental; update Claude Code (`claude update`) and restart. |
-| Colors look off | Your terminal may not support true color. |
+Start from the template [`templates/theme/theme.json`](../../templates/theme/theme.json) and keep its structure (see the rules in `CLAUDE.md`). Then:
+
+1. Create `plugins/<plugin>/themes/<slug>.json` with `name`, `base` (`dark` or `light`) and `overrides` (color tokens to hex values).
+2. To use a different folder, set `experimental.themes` in `plugin.json`.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-1. Create `plugins/<plugin>/themes/<slug>.json` with `name`, `base` (`dark` or `light`) and `overrides` (color tokens to hex values).
-2. To use a different folder, set `experimental.themes` in `plugin.json`.
+| Theme not listed | Themes are experimental; update Claude Code (`claude update`) and restart. |
+| Colors look off | Your terminal may not support true color. |
 
 ## Uninstall
 

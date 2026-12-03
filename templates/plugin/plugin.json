@@ -1,0 +1,20 @@
+{
+  "name": "<plugin-name>",
+  "version": "0.1.0",
+  "description": "<What the plugin bundles, one sentence>",
+  "author": {
+    "name": "stdioh321",
+    "url": "https://github.com/stdioh321"
+  },
+  "homepage": "https://github.com/stdioh321/claude-toolbox",
+  "repository": "https://github.com/stdioh321/claude-toolbox",
+  "keywords": ["<keyword>"],
+  "userConfig": {
+    "<setting_key>": {
+      "type": "string",
+      "title": "<Setting title>",
+      "description": "<What it controls and its format>",
+      "sensitive": false
+    }
+  }
+}

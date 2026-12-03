@@ -1,0 +1,19 @@
+{
+  "name": "claude-toolbox-dev",
+  "private": true,
+  "description": "Dev tooling for the claude-toolbox marketplace: type checks and resource validation. Not shipped with the plugins.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "validate:resources": "node scripts/validate-resources.mjs",
+    "validate:plugins": "claude plugin validate --strict . && claude plugin validate --strict plugins/toolbox && claude plugin validate --strict plugins/examples",
+    "check": "npm run typecheck && npm run validate:resources && npm run validate:plugins"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}

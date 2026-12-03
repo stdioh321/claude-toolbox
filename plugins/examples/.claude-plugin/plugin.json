@@ -1,6 +1,6 @@
 {
   "name": "examples",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Reference plugin with one minimal, working example of every Claude Code plugin component: skill, command, agent, hook, MCP server, LSP server, output style, theme, monitor, executable, workflow and user config.",
   "author": {
     "name": "stdioh321",

@@ -73,12 +73,12 @@ Remove it with `rm ~/.claude/skills/pr-title-and-description` (removes only the 
 
 ### Arguments and options
 
-| Argument | Values | Default | Description |
-|---|---|---|---|
-| base branch | branch name | existing PR base, else the repo default branch | Branch to compare against |
-| `--create` | flag | off | Create the PR with `gh` after you approve the draft |
-| `--update` | flag | off | Update the current branch's PR with `gh` after you approve the draft |
-| `--draft` | flag | off | With `--create`, open a draft PR |
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `base-branch` (1st, positional) | `string` (branch name) | no | existing PR base, else the repo default branch | Branch to compare against |
+| `--create` | `boolean` flag | no | `false` | Create the PR with `gh` after you approve the draft |
+| `--update` | `boolean` flag | no | `false` | Update the current branch's PR with `gh` after you approve the draft |
+| `--draft` | `boolean` flag | no | `false` | With `--create`, open a draft PR |
 
 ### Default description structure
 

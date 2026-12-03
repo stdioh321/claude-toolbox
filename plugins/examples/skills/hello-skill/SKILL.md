@@ -13,6 +13,12 @@ orchestrates, and each step lives in its own file under `references/`.
 Arguments received: `$ARGUMENTS`
 Configured greeting name (from the plugin's user config): `${user_config.greeting_name}`
 
+## Arguments
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `topic` (positional, rest of the input) | `string` | no | none | Topic for the short paragraph; without it, the skill explains what a skill is |
+
 ## Steps
 
 Read each file right before running its step (paths are relative to this skill's directory):

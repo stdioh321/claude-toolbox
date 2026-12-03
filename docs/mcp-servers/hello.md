@@ -62,18 +62,21 @@ printf '%s\n' \
 
 ## How to build your own
 
-| `/mcp` shows the server as failed | Check `node --version` (18+); run the test command above to see errors. |
-| Claude reports `Unknown tool` | Only `greet` exists; ask Claude to call `greet`. |
-| Greeting uses "there" | `greeting_name` is empty; set it with `/plugin configure examples@claude-toolbox`. |
+Start from the template [`templates/mcp-server/`](../../templates/mcp-server/) and keep its structure (see the rules in `CLAUDE.md`). Then:
+
+1. Add `plugins/<plugin>/.mcp.json` with `{"mcpServers": {"<name>": {...}}}`.
+2. Local servers: `command`, `args` (use `${CLAUDE_PLUGIN_ROOT}` for bundled files), optional `env`. Remote servers: `"type": "http"` and a `url`.
+3. Pass user settings with `${user_config.KEY}` in `args` or `env`.
+4. Write the server as a typed `.mjs` (`// @ts-check` + JSDoc): narrow every incoming param from `unknown`, and answer bad input with a JSON-RPC error instead of crashing.
+5. Tools show up as `mcp__plugin_<plugin>_<server>__<tool>`.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-1. Add `plugins/<plugin>/.mcp.json` with `{"mcpServers": {"<name>": {...}}}`.
-2. Local servers: `command`, `args` (use `${CLAUDE_PLUGIN_ROOT}` for bundled files), optional `env`. Remote servers: `"type": "http"` and a `url`.
-3. Pass user settings with `${user_config.KEY}` in `args` or `env`.
-4. Tools show up as `mcp__plugin_<plugin>_<server>__<tool>`.
+| `/mcp` shows the server as failed | Check `node --version` (18+); run the test command above to see errors. |
+| Claude reports `Unknown tool` | Only `greet` exists; ask Claude to call `greet`. |
+| Greeting uses "there" | `greeting_name` is empty; set it with `/plugin configure examples@claude-toolbox`. |
 
 ## Uninstall
 

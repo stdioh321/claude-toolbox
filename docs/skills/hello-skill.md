@@ -38,9 +38,9 @@ Skills are the preferred way to package reusable instructions. Claude loads one 
 
 ### Arguments and options
 
-| Argument | Values | Default | Description |
-|---|---|---|---|
-| `topic` | any text | none | Topic for the short paragraph. Without it, the skill explains what a skill is. |
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `topic` (positional) | `string` | no | none | Topic for the short paragraph. Without it, the skill explains what a skill is. |
 
 ## Examples
 
@@ -79,17 +79,19 @@ Claude matches the description and loads the skill without the slash command.
 
 ## How to build your own
 
-| Skill not listed | Restart Claude Code; check `claude plugin list` shows `examples@claude-toolbox` enabled. |
-| Greeting shows an empty name | Set `greeting_name` with `/plugin configure examples@claude-toolbox`. |
+Start from the template [`templates/skill/`](../../templates/skill/) and keep its structure (see the rules in `CLAUDE.md`). Then:
+
+1. Create `plugins/<plugin>/skills/<skill-name>/SKILL.md`.
+2. Add frontmatter: `name`, `description` (when Claude should use it; include trigger phrases), optional `argument-hint`.
+3. Write the instructions in Markdown. Use `$ARGUMENTS` for user input and `${user_config.KEY}` for plugin config.
+4. Split the skill into single-responsibility files: keep `SKILL.md` as the orchestrator (principles, arguments, a table of files and when to read them) and put each step, rule set, template or checklist in `references/<responsibility>.md`, linked by relative path.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-1. Create `plugins/<plugin>/skills/<skill-name>/SKILL.md`.
-2. Add frontmatter: `name`, `description` (when Claude should use it; include trigger phrases), optional `argument-hint`.
-3. Write the instructions in Markdown. Use `$ARGUMENTS` for user input and `${user_config.KEY}` for plugin config.
-4. Split the skill into single-responsibility files: keep `SKILL.md` as the orchestrator (principles, arguments, a table of files and when to read them) and put each step, rule set, template or checklist in `references/<responsibility>.md`, linked by relative path.
+| Skill not listed | Restart Claude Code; check `claude plugin list` shows `examples@claude-toolbox` enabled. |
+| Greeting shows an empty name | Set `greeting_name` with `/plugin configure examples@claude-toolbox`. |
 
 ## Uninstall
 

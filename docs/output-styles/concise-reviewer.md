@@ -55,16 +55,18 @@ Returns a short, severity-ordered bullet list with `path:line` on every item.
 
 ## How to build your own
 
-| Style not listed | Restart Claude Code after installing. |
-| Answers too short | Ask for detail explicitly, or switch back to `default`. |
+Start from the template [`templates/output-style.md`](../../templates/output-style.md) and keep its structure (see the rules in `CLAUDE.md`). Then:
+
+1. Create `plugins/<plugin>/output-styles/<style-name>.md`.
+2. Frontmatter: `name`, `description`, `keep-coding-instructions` (`true` keeps the default coding behavior).
+3. The body is added to the system prompt: describe tone, structure and length rules.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-1. Create `plugins/<plugin>/output-styles/<style-name>.md`.
-2. Frontmatter: `name`, `description`, `keep-coding-instructions` (`true` keeps the default coding behavior).
-3. The body is added to the system prompt: describe tone, structure and length rules.
+| Style not listed | Restart Claude Code after installing. |
+| Answers too short | Ask for detail explicitly, or switch back to `default`. |
 
 ## Uninstall
 

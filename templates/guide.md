@@ -35,9 +35,9 @@
 
 ### Arguments and options
 
-| Argument | Values | Default | Description |
-|---|---|---|---|
-| `<arg>` | `<values>` | `<default>` | <description> |
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `<arg>` | `<string \| boolean flag \| enum: a \| b \| enum[] \| integer \| path>` | `<yes \| no>` | `<default>` | <description> |
 
 ## Examples
 

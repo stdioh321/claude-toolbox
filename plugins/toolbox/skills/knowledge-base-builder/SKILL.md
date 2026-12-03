@@ -31,22 +31,15 @@ so any future session understands the system before changing it.
 
 Arguments received: `$ARGUMENTS`
 
-### Mode (first argument)
+### Arguments
 
-| Mode | What it does |
-|---|---|
-| `create` | Builds the knowledge base from scratch (all phases). Default when `knowledge/` doesn't exist. |
-| `update` | Incremental: re-analyzes only what changed in the repos since the last run (Phase 7A). Default when `knowledge/` exists. |
-| `refresh` | Full re-sync: fetches everything again from all sources, compares with the current base, and adds, updates, or removes entries (Phase 7B). Use periodically or when the base seems out of date. |
-
-### Options
-
-| Option | Values | Default |
-|---|---|---|
-| `--scope` | `all`, `architecture`, `data-model`, `integrations`, `rules`, `glossary`, `decisions` (comma-separated) | `all` |
-| `--domain` | business domain name (e.g. `users`, `orders`); limits rule analysis to that domain | all domains |
-| `--sources` | `code`, `db`, `jira`, `confluence` (comma-separated) | all available |
-| `--dry-run` | no value; produces the change report without writing to `knowledge/` | off |
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `mode` (1st, positional) | `enum`: `create` \| `update` \| `refresh` | no | `create` if `knowledge/` is missing, else `update` | `create` builds from scratch (all phases); `update` re-analyzes only what changed since the last run (Phase 7A); `refresh` re-fetches everything from all sources and adds, updates or removes entries (Phase 7B) |
+| `--scope` | `enum[]` (comma-separated): `all` \| `architecture` \| `data-model` \| `integrations` \| `rules` \| `glossary` \| `decisions` | no | `all` | Areas to (re)analyze |
+| `--domain` | `string` (business domain name, e.g. `users`, `orders`) | no | all domains | Limits business-rule analysis to one domain |
+| `--sources` | `enum[]` (comma-separated): `code` \| `db` \| `jira` \| `confluence` | no | all available | Sources to read |
+| `--dry-run` | `boolean` flag | no | `false` | Produces the change report without writing to `knowledge/` |
 
 Examples:
 - `/knowledge-base-builder create`

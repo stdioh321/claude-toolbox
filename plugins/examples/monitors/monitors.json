@@ -2,7 +2,7 @@
   {
     "name": "git-change-watcher",
     "description": "Example monitor: reports when the number of uncommitted files changes, while the hello-skill session is active.",
-    "command": "\"${CLAUDE_PLUGIN_ROOT}/monitors/scripts/git-change-watcher.sh\"",
+    "command": "node \"${CLAUDE_PLUGIN_ROOT}/monitors/scripts/git-change-watcher.mjs\"",
     "when": "on-skill-invoke:hello-skill"
   }
 ]

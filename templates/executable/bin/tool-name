@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+# Launcher only: all logic is in the type-checked lib/<tool-name>.mjs.
+exec node "$(dirname "$0")/../lib/tool-name.mjs" "$@"
