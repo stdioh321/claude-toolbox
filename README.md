@@ -48,6 +48,7 @@ Guide: [docs/plugins/toolbox.md](docs/plugins/toolbox.md)
 | Skill | Invoke | Description | Guide |
 |---|---|---|---|
 | [knowledge-base-builder](plugins/toolbox/skills/knowledge-base-builder/SKILL.md) | `/toolbox:knowledge-base-builder [create\|update\|refresh] [--scope=...] [--domain=...] [--sources=...] [--dry-run]` | Builds and maintains a versioned `knowledge/` folder and root `CLAUDE.md` for multi-repository projects: architecture, data model, integrations, glossary, decisions and business rules. Extracts explicit and implicit rules from code, migrations, tests, Jira, Confluence and the database, rates the confidence of each one and flags inconsistencies. Read-only on source code and database. | [Guide](docs/skills/knowledge-base-builder.md) |
+| [pr-title-and-description](plugins/toolbox/skills/pr-title-and-description/SKILL.md) | `/toolbox:pr-title-and-description [base] [--create\|--update] [--draft]` | Writes a PR title and description from the real branch diff using industry best practices: description starts with links to the task origin (Jira task and epic, GitHub issue); specific imperative title in the repo's convention (≤ 72 chars), summary with the why, changes, how to test, screenshots, risks, review notes and linked issues. Detects PR templates, title conventions and ticket IDs; never invents test results; creates/updates the PR with `gh` only after confirmation. | [Guide](docs/skills/pr-title-and-description.md) |
 
 #### Agents
 
@@ -90,7 +91,8 @@ claude-toolbox/
 │   ├── toolbox/                      # The "toolbox" plugin (real tools)
 │   │   ├── .claude-plugin/plugin.json
 │   │   ├── skills/                   # skills/<name>/SKILL.md
-│   │   │   └── knowledge-base-builder/SKILL.md
+│   │   │   ├── knowledge-base-builder/SKILL.md
+│   │   │   └── pr-title-and-description/SKILL.md
 │   │   ├── agents/                   # agents/<name>.md
 │   │   ├── commands/                 # commands/<name>.md
 │   │   └── hooks/                    # hooks/hooks.json (+ scripts)
