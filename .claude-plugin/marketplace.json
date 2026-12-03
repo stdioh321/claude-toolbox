@@ -23,6 +23,18 @@
         "hooks",
         "knowledge-base"
       ]
+    },
+    {
+      "name": "examples",
+      "source": "./plugins/examples",
+      "version": "0.1.0",
+      "description": "Reference plugin with one minimal, working example of every Claude Code plugin component: skill, command, agent, hook, MCP server, LSP server, output style, theme, monitor, executable, workflow and user config.",
+      "category": "development",
+      "tags": [
+        "examples",
+        "reference",
+        "template"
+      ]
     }
   ]
 }

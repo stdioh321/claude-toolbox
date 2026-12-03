@@ -1,0 +1,7 @@
+{
+  "name": "Toolbox Midnight",
+  "base": "dark",
+  "overrides": {
+    "claude": "#7aa2f7"
+  }
+}

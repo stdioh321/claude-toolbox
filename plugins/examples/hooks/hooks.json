@@ -1,0 +1,17 @@
+{
+  "description": "Example hook: logs every file Claude writes or edits to a per-plugin log file.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/log-file-edits.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
