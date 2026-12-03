@@ -55,6 +55,8 @@ Copy `themes/toolbox-midnight.json` into your own plugin and change it:
 
 ## How to build your own
 
+Start from the template [`templates/theme/theme.json`](../../templates/theme/theme.json) and keep its structure (see the rules in `CLAUDE.md`). Then:
+
 1. Create `plugins/<plugin>/themes/<slug>.json` with `name`, `base` (`dark` or `light`) and `overrides` (color tokens to hex values).
 2. To use a different folder, set `experimental.themes` in `plugin.json`.
 

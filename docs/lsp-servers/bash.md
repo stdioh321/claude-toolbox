@@ -56,6 +56,8 @@ Find every place the function load_env is called in the shell scripts
 
 ## How to build your own
 
+Start from the template [`templates/lsp-server/.lsp.json`](../../templates/lsp-server/.lsp.json) and keep its structure (see the rules in `CLAUDE.md`). Then:
+
 1. Add `plugins/<plugin>/.lsp.json` (or `lspServers` in `plugin.json`) mapping a server name to `command`, optional `args`, and `extensionToLanguage` (`{".ext": "languageId"}`). No `lspServers` wrapper in `.lsp.json`.
 2. Document how users install the binary: the plugin can't install it.
 

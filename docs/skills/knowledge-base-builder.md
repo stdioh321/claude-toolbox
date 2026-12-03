@@ -71,13 +71,13 @@ Sources that are not available are skipped and recorded as gaps.
 
 ### Arguments and options
 
-| Argument | Values | Default | Description |
-|---|---|---|---|
-| mode (1st) | `create`, `update`, `refresh` | `create` if `knowledge/` is missing, else `update` | Full build, incremental update, or full re-sync with add/update/remove |
-| `--scope` | `all`, `architecture`, `data-model`, `integrations`, `rules`, `glossary`, `decisions` (comma-separated) | `all` | Which areas to (re)analyze |
-| `--domain` | business domain name, e.g. `users`, `orders` | all domains | Limits business-rule analysis to one domain |
-| `--sources` | `code`, `db`, `jira`, `confluence` (comma-separated) | all available | Which sources to read |
-| `--dry-run` | flag | off | Shows the change report without writing anything |
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `mode` (1st, positional) | `enum`: `create` \| `update` \| `refresh` | no | `create` if `knowledge/` is missing, else `update` | Full build, incremental update, or full re-sync with add/update/remove |
+| `--scope` | `enum[]` (comma-separated): `all` \| `architecture` \| `data-model` \| `integrations` \| `rules` \| `glossary` \| `decisions` | no | `all` | Which areas to (re)analyze |
+| `--domain` | `string` (domain name, e.g. `users`) | no | all domains | Limits business-rule analysis to one domain |
+| `--sources` | `enum[]` (comma-separated): `code` \| `db` \| `jira` \| `confluence` | no | all available | Which sources to read |
+| `--dry-run` | `boolean` flag | no | `false` | Shows the change report without writing anything |
 
 ### Rule confidence levels
 

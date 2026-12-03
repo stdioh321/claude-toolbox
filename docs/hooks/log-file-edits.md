@@ -4,13 +4,13 @@
 
 ## What it does
 
-Reference example of a plugin **hook**. On every `PostToolUse` event for `Write` or `Edit`, it runs `hooks/scripts/log-file-edits.sh`, which appends `<UTC timestamp> <tool> <file path>` to a log file in the plugin's persistent data folder. The log keeps only the newest 1000 entries.
+Reference example of a plugin **hook**. On every `PostToolUse` event for `Write` or `Edit`, it runs `hooks/scripts/log-file-edits.mjs`, a type-checked Node script that validates the event JSON and appends `<UTC timestamp> <tool> <file path>` to a log file in the plugin's persistent data folder. The log keeps only the newest 1000 entries.
 
 It never blocks or changes a tool call: the script always exits 0, and it only writes to its own log file.
 
 ## Requirements
 
-- `bash` and Node.js 18+ on `PATH` (Node parses the event JSON; the plugin's MCP server needs it anyway).
+- Node.js 18+ on `PATH`.
 
 ## Installation
 
@@ -54,22 +54,24 @@ tail ~/.claude/plugins/data/*examples*/edits.log
 
 ```bash
 echo '{"tool_name":"Edit","tool_input":{"file_path":"/tmp/a.ts"}}' \
-  | CLAUDE_PLUGIN_DATA=/tmp/hook-test plugins/examples/hooks/scripts/log-file-edits.sh
+  | CLAUDE_PLUGIN_DATA=/tmp/hook-test node plugins/examples/hooks/scripts/log-file-edits.mjs
 cat /tmp/hook-test/edits.log
 ```
 
 ## How to build your own
 
+Start from the template [`templates/hooks/`](../../templates/hooks/) and keep its structure (see the rules in `CLAUDE.md`). Then:
+
 1. Create `plugins/<plugin>/hooks/hooks.json` with a top-level `"hooks"` object keyed by event (`PreToolUse`, `PostToolUse`, `UserPromptSubmit`, `SessionStart`, `Stop`, ...).
 2. Each entry has a `matcher` (tool name regex) and a list of `hooks` of `"type": "command"`.
-3. Reference scripts as `"\"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/<script>\""` (quoted, so paths with spaces work) and make them executable.
+3. Start from `templates/hooks/`: the handler is a typed `.mjs` (`// @ts-check`, JSDoc types, stdin validated at the boundary). Run it as `node \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/<handler>.mjs\"` (quoted, so paths with spaces work).
 4. The event JSON arrives on stdin. Exit 0 to continue; for `PreToolUse`, exit 2 blocks the tool call and stderr is shown to Claude.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-| Log file never appears | Check `/hooks` lists the hook, the script is executable (`chmod +x`) and `node --version` works. |
+| Log file never appears | Check `/hooks` lists the hook and `node --version` works (18+). |
 | Entries say `unparsable-event` | The hook received input that isn't valid JSON; run the script by hand (example 2) to inspect it. |
 | Hook shows an error | Run the script by hand with sample JSON (example 2) to see the failure. |
 

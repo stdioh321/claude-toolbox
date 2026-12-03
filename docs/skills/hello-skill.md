@@ -38,9 +38,9 @@ Skills are the preferred way to package reusable instructions. Claude loads one 
 
 ### Arguments and options
 
-| Argument | Values | Default | Description |
-|---|---|---|---|
-| `topic` | any text | none | Topic for the short paragraph. Without it, the skill explains what a skill is. |
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `topic` (positional) | `string` | no | none | Topic for the short paragraph. Without it, the skill explains what a skill is. |
 
 ## Examples
 
@@ -78,6 +78,8 @@ Claude matches the description and loads the skill without the slash command.
 | `references/sign-off.md` | Step 3: closing line |
 
 ## How to build your own
+
+Start from the template [`templates/skill/`](../../templates/skill/) and keep its structure (see the rules in `CLAUDE.md`). Then:
 
 1. Create `plugins/<plugin>/skills/<skill-name>/SKILL.md`.
 2. Add frontmatter: `name`, `description` (when Claude should use it; include trigger phrases), optional `argument-hint`.

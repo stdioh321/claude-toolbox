@@ -51,6 +51,8 @@ Use the code-explainer agent to walk me through the payment retry logic
 
 ## How to build your own
 
+Start from the template [`templates/agent.md`](../../templates/agent.md) and keep its structure (see the rules in `CLAUDE.md`). Then:
+
 1. Create `plugins/<plugin>/agents/<agent-name>.md`.
 2. Frontmatter: `name`, `description` (when to delegate), optional `tools` (allow-list), `model` (`haiku`, `sonnet`, `opus`, `inherit`).
 3. The Markdown body is the agent's system prompt: role, rules, output format.

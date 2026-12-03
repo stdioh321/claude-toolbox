@@ -8,7 +8,7 @@ Reference example of a plugin **executable**. Files in a plugin's `bin/` folder 
 
 ## Requirements
 
-- `bash`. Executables are not installed on claude.ai or Cowork.
+- Node.js 18+ and a POSIX `sh`. Executables are not installed on claude.ai or Cowork.
 
 ## Installation
 
@@ -55,9 +55,12 @@ Run examples-hello with my name
 
 ## How to build your own
 
-1. Put an executable file in `plugins/<plugin>/bin/` (with a shebang line, then `chmod +x`).
-2. Give it a unique, prefixed name so it can't shadow system commands (plugin `bin/` comes after your own `PATH`).
-3. Use `${CLAUDE_PLUGIN_ROOT}` inside the script to find other plugin files.
+Start from the template [`templates/executable/`](../../templates/executable/) and keep its structure (see the rules in `CLAUDE.md`). Then:
+
+1. Put the logic in a typed module `plugins/<plugin>/lib/<name>.mjs` (`// @ts-check` + JSDoc, arguments validated at the boundary).
+2. Add a launcher `plugins/<plugin>/bin/<name>` (at most 3 code lines, `chmod +x`) that runs `exec node "$(dirname "$0")/../lib/<name>.mjs" "$@"`.
+3. Give it a unique, prefixed name so it can't shadow system commands (plugin `bin/` comes after your own `PATH`).
+4. Use `${CLAUDE_PLUGIN_ROOT}` inside the module to find other plugin files.
 
 ## Troubleshooting
 

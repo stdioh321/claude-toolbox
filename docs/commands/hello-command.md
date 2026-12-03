@@ -38,9 +38,9 @@ It only reads git state; it never changes files. For new work, prefer skills: co
 
 ### Arguments and options
 
-| Argument | Values | Default | Description |
-|---|---|---|---|
-| `extra instructions` | any text | none | Added to the prompt as extra instructions for the summary. |
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `extra-instructions` (rest of the input) | `string` | no | none | Added to the prompt as extra instructions for the summary. |
 
 ## Examples
 
@@ -59,6 +59,8 @@ Returns up to 5 bullets: current branch, uncommitted files, last 3 commits.
 ```
 
 ## How to build your own
+
+Start from the template [`templates/command.md`](../../templates/command.md) and keep its structure (see the rules in `CLAUDE.md`). Then:
 
 1. Create `plugins/<plugin>/commands/<command-name>.md` (subfolders add segments: `commands/db/migrate.md` → `/<plugin>:db:migrate`).
 2. Optional frontmatter: `description`, `argument-hint`, `allowed-tools`, `model`.

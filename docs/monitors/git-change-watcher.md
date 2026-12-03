@@ -10,7 +10,7 @@ It is read-only and stops by itself after 60 checks (about 30 minutes).
 
 ## Requirements
 
-- `git` and `bash`. Monitors don't start in non-interactive mode (`claude -p`).
+- `git` and Node.js 18+. Monitors don't start in non-interactive mode (`claude -p`).
 
 ## Installation
 
@@ -49,14 +49,17 @@ Then, in a terminal, run `touch new-file.txt` in the repo. Within 30 seconds Cla
 
 ```bash
 cd /path/to/any/git/repo
-plugins/examples/monitors/scripts/git-change-watcher.sh   # Ctrl+C to stop
+node plugins/examples/monitors/scripts/git-change-watcher.mjs   # Ctrl+C to stop
 ```
 
 ## How to build your own
 
+Start from the template [`templates/monitor/`](../../templates/monitor/) and keep its structure (see the rules in `CLAUDE.md`). Then:
+
 1. Create `plugins/<plugin>/monitors/monitors.json`: an array of `{ "name", "description", "command", "when" }`.
 2. `when` is `"always"` (default, start at session start) or `"on-skill-invoke:<skill>"`.
-3. Print a line only when something meaningful happens: each line becomes a notification to Claude. Always add a stop condition.
+3. Write the script as a typed `.mjs` (`// @ts-check` + JSDoc) and run it with `node "${CLAUDE_PLUGIN_ROOT}/monitors/scripts/<name>.mjs"`.
+4. Print a line only when something meaningful happens: each line becomes a notification to Claude. Always add a stop condition.
 
 ## Troubleshooting
 
