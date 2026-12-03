@@ -57,6 +57,10 @@
 
 <What it does and the expected result.>
 
+## Files (multi-file resources only)
+
+<Main file and each supporting file with its one responsibility (table). For single-file formats: "Single file".>
+
 ## How to build your own (optional)
 
 <Steps to create a similar item: file location, required fields, key conventions.>

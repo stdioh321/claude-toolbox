@@ -1,6 +1,6 @@
 {
   "name": "toolbox",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "General-purpose Claude Code toolbox: skills, agents, commands and hooks.",
   "author": {
     "name": "stdioh321",

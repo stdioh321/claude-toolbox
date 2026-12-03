@@ -6,17 +6,19 @@ argument-hint: "[topic]"
 
 # Hello Skill (example)
 
-This is the reference example of a plugin **skill**.
+This is the reference example of a plugin **skill**. It also shows the repo rule
+of splitting a skill into small, single-purpose files: this `SKILL.md` only
+orchestrates, and each step lives in its own file under `references/`.
 
 Arguments received: `$ARGUMENTS`
 Configured greeting name (from the plugin's user config): `${user_config.greeting_name}`
 
 ## Steps
 
-1. Greet the user by the configured greeting name. If it is empty, use "there".
-2. If an argument was given, write one short paragraph about that topic.
-   Otherwise, explain in 3 bullet points what a skill is:
-   - a folder `skills/<name>/SKILL.md` with YAML frontmatter;
-   - Claude loads it automatically when the request matches `description`;
-   - the user can also run it as `/<plugin>:<name>`.
-3. End with: "This answer came from the `examples:hello-skill` skill."
+Read each file right before running its step (paths are relative to this skill's directory):
+
+| Step | File | Responsibility |
+|---|---|---|
+| 1 | [greeting.md](references/greeting.md) | Greet the user by the configured name |
+| 2 | [answer.md](references/answer.md) | Write about the topic, or explain what a skill is |
+| 3 | [sign-off.md](references/sign-off.md) | Close the answer with the skill's signature |

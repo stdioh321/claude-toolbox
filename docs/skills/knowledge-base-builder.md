@@ -139,6 +139,20 @@ The skill also triggers on phrases like "create the knowledge base", "extract ru
 | A rule you wrote by hand was overwritten | Wrap hand-written text in `<!-- manual -->` … `<!-- /manual -->`. |
 | Context runs out on large monorepos | Narrow the run with `--scope` and `--domain`, then repeat per area. |
 
+## Files
+
+| File | Responsibility |
+|---|---|
+| `SKILL.md` | Orchestrator: principles, parameters, phase order, file index |
+| `references/phase-0-discovery.md` … `phase-8-final-report.md` | One file per phase (0–8) |
+| `references/rule-confidence-levels.md` | Confidence levels and their criteria |
+| `references/rule-entry-format.md` | `BR-xxx` entry format |
+| `references/reconciliation-rules.md` | `update`/`refresh` add/update/remove rules |
+| `references/change-report.md` | `_changelog.md` report format |
+| `references/checklist.md` | Final checks before reporting |
+
+Claude reads each phase file only when it reaches that phase, which keeps context small on large projects.
+
 ## Uninstall
 
 ```bash

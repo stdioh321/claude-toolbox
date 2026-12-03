@@ -91,8 +91,8 @@ claude-toolbox/
 │   ├── toolbox/                      # The "toolbox" plugin (real tools)
 │   │   ├── .claude-plugin/plugin.json
 │   │   ├── skills/                   # skills/<name>/SKILL.md
-│   │   │   ├── knowledge-base-builder/SKILL.md
-│   │   │   └── pr-title-and-description/SKILL.md
+│   │   │   ├── knowledge-base-builder/     # SKILL.md + references/ (one file per phase/rule set)
+│   │   │   └── pr-title-and-description/   # SKILL.md + references/ (one file per step)
 │   │   ├── agents/                   # agents/<name>.md
 │   │   ├── commands/                 # commands/<name>.md
 │   │   └── hooks/                    # hooks/hooks.json (+ scripts)
@@ -100,7 +100,7 @@ claude-toolbox/
 │       ├── .claude-plugin/plugin.json    # Manifest + userConfig example
 │       ├── .mcp.json                     # MCP server config
 │       ├── .lsp.json                     # LSP server config
-│       ├── skills/hello-skill/SKILL.md
+│       ├── skills/hello-skill/SKILL.md + references/
 │       ├── commands/hello-command.md
 │       ├── agents/code-explainer.md
 │       ├── hooks/hooks.json + hooks/scripts/log-file-edits.sh
@@ -124,9 +124,20 @@ claude-toolbox/
 
 All content is written in English (en-US). The quickest start is to copy the matching file from `plugins/examples/` and adapt it.
 
+Resources are split into **small Markdown files with one responsibility each**: a main file (e.g. `SKILL.md`) that holds the frontmatter, principles, arguments and an index of the other files, plus one file per step, phase, rule set, template or checklist in `references/`. The main file tells Claude to read each file right before the step that needs it. Single-file formats (agents, output styles, commands) stay short and single-purpose. See [`CLAUDE.md`](CLAUDE.md) for the full rule.
+
+```text
+skills/<skill-name>/
+├── SKILL.md                     # orchestrator: frontmatter, principles, arguments, file index
+└── references/
+    ├── step-1-<responsibility>.md
+    ├── step-2-<responsibility>.md
+    └── checklist.md
+```
+
 | Type | Where (inside `plugins/<plugin>/`) | Format | Guide folder |
 |---|---|---|---|
-| Skill | `skills/<name>/SKILL.md` | Markdown + frontmatter (`name`, `description`, optional `argument-hint`); supporting files next to it | `docs/skills/` |
+| Skill | `skills/<name>/SKILL.md` + `skills/<name>/references/*.md` | Main file: frontmatter (`name`, `description`, optional `argument-hint`) + file index; one responsibility per file in `references/` | `docs/skills/` |
 | Command | `commands/<name>.md` | Markdown prompt, optional frontmatter (`description`, `argument-hint`, `allowed-tools`); invoked as `/<plugin>:<name>` | `docs/commands/` |
 | Agent | `agents/<name>.md` | Frontmatter (`name`, `description`, optional `tools`, `model`); body is the system prompt | `docs/agents/` |
 | Hook | `hooks/hooks.json` (+ `hooks/scripts/`) | `{"hooks": {<Event>: [...]}}`; scripts via `"${CLAUDE_PLUGIN_ROOT}/..."` (quoted) | `docs/hooks/` |
