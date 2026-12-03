@@ -51,6 +51,7 @@ claude
 
 ```text
 /toolbox:knowledge-base-builder create
+/toolbox:pr-title-and-description --create
 ```
 
 ### Update to the latest version
