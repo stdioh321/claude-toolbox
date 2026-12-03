@@ -1,6 +1,6 @@
 {
   "name": "examples",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Reference plugin with one minimal, working example of every Claude Code plugin component: skill, command, agent, hook, MCP server, LSP server, output style, theme, monitor, executable, workflow and user config.",
   "author": {
     "name": "stdioh321",
@@ -8,7 +8,11 @@
   },
   "homepage": "https://github.com/stdioh321/claude-toolbox",
   "repository": "https://github.com/stdioh321/claude-toolbox",
-  "keywords": ["examples", "reference", "template"],
+  "keywords": [
+    "examples",
+    "reference",
+    "template"
+  ],
   "userConfig": {
     "greeting_name": {
       "type": "string",
